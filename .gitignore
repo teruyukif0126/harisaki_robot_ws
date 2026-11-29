@@ -1,0 +1,34 @@
+# ROS 2 colcon build artifacts
+build/
+install/
+log/
+
+# Machine-specific agent rules (keep local per host)
+AGENTS.md
+DEV_SYNC_GUIDE.md
+*.code-workspace
+
+# Python / IDE / OS
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+*.swp
+*.tmp
+
+# Secrets & local env (Public repo protection)
+.env
+.env.*
+*.pem
+*.key
+secrets/
+
+# Large rosbag / media
+*.db3
+*.mcap
+*.bag
