@@ -1,0 +1,51 @@
+<?xml version="1.0"?>
+<robot name="harisaki_test_robot">
+  <!--
+    Generated from Fusion 360 MCP (T-004)
+    Coordinate frame: REP-103 (+X forward, +Y left, +Z up)
+    STL mesh unit: mm (verified bounds: X=[-100,100], Y=[-75,75], Z=[0,35]) -> scale="0.001 0.001 0.001"
+  -->
+
+  <material name="harisaki_steel">
+    <color rgba="0.45 0.48 0.52 1.0"/>
+  </material>
+
+  <link name="base_footprint"/>
+
+  <joint name="base_joint" type="fixed">
+    <parent link="base_footprint"/>
+    <child link="base_link"/>
+    <origin xyz="0.0 0.0 0.020" rpy="0.0 0.0 0.0"/>
+  </joint>
+
+  <link name="base_link">
+    <visual>
+      <origin xyz="0.0 0.0 0.0" rpy="0.0 0.0 0.0"/>
+      <geometry>
+        <mesh filename="package://harisaki_description/meshes/harisaki_test_chassis.stl" scale="0.001 0.001 0.001"/>
+      </geometry>
+      <material name="harisaki_steel"/>
+    </visual>
+    <collision>
+      <origin xyz="0.0 0.0 0.0" rpy="0.0 0.0 0.0"/>
+      <geometry>
+        <mesh filename="package://harisaki_description/meshes/harisaki_test_chassis.stl" scale="0.001 0.001 0.001"/>
+      </geometry>
+    </collision>
+    <inertial>
+      <!-- Fusion 360 default material (Steel) physical properties converted to SI (kg, m, kg*m^2) about COM -->
+      <origin xyz="0.001984 0.0 0.010534" rpy="0.0 0.0 0.0"/>
+      <mass value="4.847981"/>
+      <inertia ixx="0.009013" ixy="0.0" ixz="-0.000163" iyy="0.016452" iyz="0.0" izz="0.025059"/>
+    </inertial>
+  </link>
+
+  <!-- Forward (+X) marker boss top center as sample laser_frame (X=+65mm, Z=+35mm) -->
+  <link name="laser_frame"/>
+
+  <joint name="laser_joint" type="fixed">
+    <parent link="base_link"/>
+    <child link="laser_frame"/>
+    <origin xyz="0.065 0.0 0.035" rpy="0.0 0.0 0.0"/>
+  </joint>
+</robot>
